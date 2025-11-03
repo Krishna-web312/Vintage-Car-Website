@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vintage Wheels showcases timeless classic cars with elegance and history. Explore our gallery or get in touch.">
+  <title>Vintage Wheels</title>
+    <link rel="stylesheet" href="index.css">
+     <link rel="stylesheet" href="button.css">
+</head>
+<body>
+ <header>
+      <h1>Vintage Wheels</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>      
+        <a href="contact.html">Contact</a>
+        <a href="book_cars.html">Book Cars</a>
+    </nav>
+    <div class="header-buttons">
+        <button class="vintage-btn" id="signupBtn" onclick="window.location.href='signup.html'">Sign Up</button>
+        <button class="vintage-btn" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+        <span id="userDisplay" class="vintage-btn" style="display:none; font-weight:bold;"></span>
+        <button class="vintage-btn" id="logoutBtn" style="display:none; margin-left:8px;">Logout</button>
+        <button class="vintage-btn" id="dashboardBtn" style="display:none; margin-left:8px;">Dashboard</button>
+    </div>
+  </header>
+  <div class="hero">
+    <h2>Classic Cars. Timeless Stories.</h2>
+  </div>
+  <!-- About Section -->
+  <section class="about" id="about">
+
+    <h2>About Us</h2>
+    <p>
+      Vintage Wheels is a celebration of automotive history. We showcase and preserve classic cars that tell stories of craftsmanship, culture, and design. Whether you're a collector, enthusiast, or curious explorer — you're welcome here.
+    </p>
+  </section>
+  <script>
+    const loggedIn = localStorage.getItem('loggedIn');
+    const adminEmail = 'vintagecar9@gmail.com';
+    const currentUserEmail = localStorage.getItem('currentUserEmail');
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    let username = '';
+
+    // Find username for current user
+    if (currentUserEmail && currentUserEmail !== adminEmail) {
+        const user = users.find(u => u.email === currentUserEmail);
+        if (user) username = user.username;
+    }
+
+    window.onload = function() {
+        if (loggedIn === 'true' && currentUserEmail && currentUserEmail !== adminEmail) {
+            document.getElementById('signupBtn').style.display = 'none';
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('userDisplay').textContent = username;
+            document.getElementById('userDisplay').style.display = 'inline-block';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+            document.getElementById('dashboardBtn').style.display = 'none';
+        } else if (loggedIn === 'true' && currentUserEmail === adminEmail) {
+            document.getElementById('signupBtn').style.display = 'none';
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('userDisplay').textContent = 'ADMIN';
+            document.getElementById('userDisplay').style.display = 'inline-block';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+            document.getElementById('dashboardBtn').textContent = 'Dashboard';
+            document.getElementById('dashboardBtn').style.display = 'inline-block';
+        } else {
+            document.getElementById('signupBtn').style.display = 'inline-block';
+            document.getElementById('loginBtn').style.display = 'inline-block';
+            document.getElementById('userDisplay').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('dashboardBtn').style.display = 'none';
+        }
+    };
+
+    document.getElementById('logoutBtn').onclick = function() {
+        localStorage.setItem('loggedIn', 'false');
+        localStorage.removeItem('currentUserEmail');
+        window.location.reload();
+    };
+    document.getElementById('dashboardBtn').onclick = function() {
+        window.location.href = 'dashboard.html';
+    };
+</script>
+</body>
+</html>

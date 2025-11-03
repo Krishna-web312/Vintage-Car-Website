@@ -1,0 +1,67 @@
+/*This part is contact.html*/
+     body {
+      margin: 0;
+      font-family: 'Bodoni MT', serif;
+      background-color: #dba122d2;
+      color: #91660a;
+    }
+    header, footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #d3a066;
+      color: #5c3305;
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 2.5rem;
+    }
+    .contact-section {
+      max-width: 900px;
+      margin: -40px auto 60px;
+      background: rgb(233, 174, 66);
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .contact-info h3 {
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #A7443B;
+    }
+    .contact-info p, .contact-form label {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #8a5c08ad;
+      border-radius: 4px;
+      background-color: #d88b27;
+      font-family: inherit;
+    }
+    .contact-form button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #7BAAA4;
+      color: #F5DEC1;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .contact-form button:hover {
+      background-color: #99BC9D;
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }

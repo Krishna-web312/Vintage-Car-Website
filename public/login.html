@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Vintage Wheels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login to Vintage Wheels</h2>
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <label>
+                <input type="checkbox" id="showPasswordLogin" />
+                Show Password
+            </label>
+            <button class="vintage-btn" type="submit">Login</button>
+        </form>
+    <a class="signup-link" href="signup.html">Don't have an account? Sign Up</a>
+    <a class="signup-link" href="change-password.html">Forgot Password?</a>
+
+        <!-- Forgot Password Modal -->
+        <div id="forgotModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5);">
+            <div style="background:#fff; padding:20px; margin:100px auto; width:300px; border-radius:8px;">
+                <h3>Reset Password</h3>
+                <input type="email" id="forgotEmail" placeholder="Enter your email" required />
+                <button id="sendCodeBtn" class="vintage-btn">Send Code</button>
+                <button id="closeModalBtn" class="vintage-btn" style="background:#ccc;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js"></script>
+<script>
+    // Toggle password visibility
+    document.getElementById('showPasswordLogin').addEventListener('change', function() {
+        document.getElementById('password').type = this.checked ? 'text' : 'password';
+    });
+
+    // Read users array from localStorage
+    function getUsers() {
+        try { return JSON.parse(localStorage.getItem('users')) || []; }
+        catch (e) { return []; }
+    }
+
+    // Save current session info and redirect after successful login
+    function completeLogin(userEmail, username) {
+        localStorage.setItem('loggedIn', 'true');
+        localStorage.setItem('currentUserEmail', userEmail);
+        localStorage.setItem('signupUsername', username || '');
+        localStorage.setItem('currentUser', JSON.stringify({ email: userEmail, username: username || '' }));
+        // Redirect to homepage
+        window.location.href = 'index.html';
+    }
+
+    // Main login handler
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = (document.getElementById('email').value || '').trim().toLowerCase();
+        const password = (document.getElementById('password').value || '');
+
+        if (!email || !password) {
+            alert('Please enter both email and password.');
+            return;
+        }
+
+        // Optional admin override (can keep or remove)
+        if (email === 'vintagecar9@gmail.com' && password === 'Vintagecar912f@#') {
+            completeLogin(email, 'ADMIN');
+            return;
+        }
+
+        // Fetch all users from localStorage
+        const users = getUsers();
+
+        // 🔒 Check if email is in registered users list
+        const user = users.find(u => (u.email || '').toLowerCase() === email);
+
+        if (!user) {
+            alert('This email is not registered. Please sign up first.');
+            window.location.href = 'signup.html';
+            return;
+        }
+
+        // Compare password
+        const stored = user.password || '';
+
+        // Support bcrypt hash comparison (optional future upgrade)
+        if (stored.startsWith('$2a$') || stored.startsWith('$2b$') || stored.startsWith('$2y$')) {
+            bcrypt.compare(password, stored, function(err, same) {
+                if (err) {
+                    console.error(err);
+                    alert('Login error. Please try again.');
+                    return;
+                }
+                if (same) {
+                    completeLogin(user.email, user.username);
+                } else {
+                    alert('Incorrect password!');
+                }
+            });
+        } else {
+            // Plaintext comparison (for current signup system)
+            if (password === stored) {
+                completeLogin(user.email, user.username);
+            } else {
+                alert('Incorrect password!');
+            }
+        }
+    });
+
+    // Forgot Password modal
+    const _forgotPasswordLink = document.getElementById('forgotPasswordLink');
+    if (_forgotPasswordLink) {
+        _forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('forgotModal').style.display = 'block';
+        });
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', function() {
+        document.getElementById('forgotModal').style.display = 'none';
+    });
+
+    // Send reset code
+    document.getElementById('sendCodeBtn').addEventListener('click', function() {
+        const email = (document.getElementById('forgotEmail').value || '').trim().toLowerCase();
+        const users = getUsers();
+        const user = users.find(u => (u.email || '').toLowerCase() === email);
+
+        if (!user) {
+            alert('Email not found. Please sign up first.');
+            return;
+        }
+
+        const code = Math.floor(1000 + Math.random() * 9000).toString();
+        localStorage.setItem('resetCode', code);
+        localStorage.setItem('resetEmail', email);
+
+        // Send reset code using server endpoint
+        fetch('/send-reset-code', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email: email })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message); // "Reset code sent to your email!"
+                window.location.href = 'change-password.html';
+            } else {
+                alert(data.message || 'Failed to send reset code. Please try again.');
+            }
+        })
+        .catch(err => {
+            console.error('Reset code error:', err);
+            alert('Failed to send reset code. Please try again later.');
+        });
+    });
+</script>

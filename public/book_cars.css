@@ -1,0 +1,169 @@
+  body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #d6af66;
+      color: #333;
+    }
+
+    /* ====== NAVBAR ====== */
+    header {
+      background-color: #2c2c2c;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    header h1 {
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    nav {
+      font-family:'Bodoni MT', serif;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #d6af66;
+    }
+
+    /* ====== SECTION TITLE ====== */
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin: 40px 0 20px;
+      color: #2c2c2c;
+    }
+
+    /* ====== CAR CARDS ====== */
+    .car-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 0 20px 60px;
+    }
+
+    .car-card {
+      background: #ecba5b;
+      width: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .car-card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .car-card-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #2c2c2c;
+      margin-bottom: 10px;
+    }
+
+    .car-card-content p {
+      font-size: 0.9rem;
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    .book-btn {
+      background-color: #2c2c2c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: #555;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background-color: #2c2c2c;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    /* ====== MODAL ====== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: rgb(254, 250, 250);
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      font-family: 'Playfair Display', serif;
+      color: #2c2c2c;
+      margin-bottom: 15px;
+    }
+
+    .modal-content input, .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal-content button {
+      background-color: #2c2c2c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #333;
+    }

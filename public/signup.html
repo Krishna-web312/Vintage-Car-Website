@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Vintage Wheels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Create Your Account</h2>
+        <form id="signupForm">
+            <input type="text" id="signupUsername" placeholder="Username" required />
+            <input type="email" id="signupEmail" placeholder="Email" required />
+            <input type="password" id="signupPassword" placeholder="Password" required />
+            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required />
+            <label>
+                <input type="checkbox" id="showPasswordSignup" />
+                Show Passwords
+            </label>
+            <button class="vintage-btn" type="submit">Sign Up</button>
+        </form>
+        <a class="login-link" href="login.html">Already have an account? Log in</a>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('showPasswordSignup').addEventListener('change', function() {
+            document.getElementById('signupPassword').type = this.checked ? 'text' : 'password';
+            document.getElementById('signupConfirmPassword').type = this.checked ? 'text' : 'password';
+        });
+
+        // LocalStorage helpers
+        function getUsers() {
+            try {
+                const raw = localStorage.getItem('users');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Signup handler: store user in localStorage (acts as DB)
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            if (!email || !password) {
+                alert('Email and password are required.');
+                return;
+            }
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const users = getUsers();
+
+            // Prevent duplicate email
+            if (users.some(u => u.email === email)) {
+                alert('Email already registered. Please log in or use another email.');
+                return;
+            }
+
+            // Create user object and save
+            const newUser = {
+                id: Date.now(),
+                username: username || '',
+                email,
+                password // Note: plaintext in localStorage — not secure for production
+            };
+            users.push(newUser);
+            saveUsers(users);
+
+            alert('Signup successful! You may now log in.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

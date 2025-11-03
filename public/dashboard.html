@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Vintage Wheels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;font-family:'Raleway',sans-serif;background:#E6B34C;color:#3E1F08;}
+    header{background:#F0A93B;text-align:center;padding:20px;border-bottom:3px solid #5A2E0E;}
+    header h1{font-family:'Great Vibes',cursive;font-size:2.8rem;color:#5A2E0E;}
+    .dashboard{padding:40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;}
+    .dashboard-section{background:#F0A93B;padding:25px;border-radius:10px;box-shadow:0px 4px 10px rgba(0,0,0,0.2);}
+    .dashboard-section h2{font-family:'Great Vibes',cursive;font-size:2rem;margin-bottom:15px;color:#5A2E0E;text-align:center;}
+    input,select,textarea,button{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:1px solid #C97C1A;}
+    input,select,textarea{background:#E38E1B;color:white;}
+    button{background:#5A2E0E;color:white;font-weight:bold;cursor:pointer;}
+    button:hover{background:#3E1F08;}
+    .preview-img {max-width:100%;margin-top:10px;border-radius:8px;}
+    .success-msg {color:green;font-weight:bold;text-align:center;}
+    .error-msg {color:red;font-weight:bold;text-align:center;}
+  </style>
+</head>
+<body>
+  <a href="index.html" style="position:fixed;top:20px;left:20px;text-decoration:none;font-size:2rem;color:#5A2E0E;z-index:1000;">
+    &#8592;
+  </a>
+  <header><h1>Vintage Wheels Dashboard</h1></header>
+  <div class="dashboard">
+    <!-- Change Background Color -->
+    <div class="dashboard-section">
+      <h2>🎨 Change Background Color</h2>
+      <form id="bgForm">
+        <label>Background Color:</label>
+        <input type="color" name="bgColor" id="bgColorPicker">
+        <button type="submit">Update Background</button>
+      </form>
+      <div id="bgMsg"></div>
+    </div>
+    <!-- Add Pictures to Gallery -->
+    <div class="dashboard-section">
+      <h2>🖼️ Add Gallery Picture</h2>
+      <form id="imgForm" enctype="multipart/form-data">
+        <label>Select Image:</label>
+        <input type="file" name="galleryImage" accept="image/*" id="galleryImageInput">
+        <img id="preview" class="preview-img" style="display:none;" />
+        <button type="submit">Upload Picture</button>
+      </form>
+      <div id="imgMsg"></div>
+    </div>
+    <!-- Update Description -->
+    <div class="dashboard-section">
+      <h2>📄 Update Description</h2>
+      <form id="descForm">
+        <textarea name="description" rows="6" placeholder="Update About Us description here"></textarea>
+        <button type="submit">Save Description</button>
+      </form>
+      <div id="descMsg"></div>
+    </div>
+  </div>
+  <script>
+    // Preview selected image before upload
+    document.getElementById('galleryImageInput').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.getElementById('preview');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Preview background color change
+    document.getElementById('bgColorPicker').addEventListener('input', function() {
+      document.body.style.background = this.value;
+    });
+
+    // AJAX for background color
+    document.getElementById('bgForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const color = document.getElementById('bgColorPicker').value;
+      fetch('/update-style', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({bgColor: color})
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('bgMsg').textContent = data.success ? 'Background updated!' : 'Error updating background.';
+        document.getElementById('bgMsg').className = data.success ? 'success-msg' : 'error-msg';
+      })
+      .catch(() => {
+        document.getElementById('bgMsg').textContent = 'Error updating background.';
+        document.getElementById('bgMsg').className = 'error-msg';
+      });
+    });
+
+    // AJAX for image upload
+    document.getElementById('imgForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch('/upload-picture', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('imgMsg').textContent = data.success ? 'Image uploaded!' : 'Error uploading image.';
+        document.getElementById('imgMsg').className = data.success ? 'success-msg' : 'error-msg';
+      })
+      .catch(() => {
+        document.getElementById('imgMsg').textContent = 'Error uploading image.';
+        document.getElementById('imgMsg').className = 'error-msg';
+      });
+    });
+
+    // AJAX for description update
+    document.getElementById('descForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const desc = this.description.value;
+      fetch('/update-description', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({description: desc})
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('descMsg').textContent = data.success ? 'Description updated!' : 'Error updating description.';
+        document.getElementById('descMsg').className = data.success ? 'success-msg' : 'error-msg';
+      })
+      .catch(() => {
+        document.getElementById('descMsg').textContent = 'Error updating description.';
+        document.getElementById('descMsg').className = 'error-msg';
+      });
+    });
+  </script>
+</body>
+</html>

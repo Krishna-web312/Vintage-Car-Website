@@ -1,0 +1,96 @@
+body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #e4be65;
+        }
+        .header-buttons {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .vintage-btn {
+            background: #8b5c2a;
+            color: #fffbe6;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            box-shadow: 2px 2px 6px #d2b48c;
+            transition: background 0.2s;
+        }
+        .vintage-btn:hover {
+            background: #a67c52;
+        }
+        .login-container {
+            max-width: 350px;
+            margin: 120px auto;
+            background: #f2b94f;
+            padding: 32px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px #d2b48c;
+            text-align: center;
+        }
+        .login-container h2 {
+            margin-bottom: 24px;
+            color: #b58f35;
+        }
+        .login-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #d2b48c;
+            border-radius: 5px;
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+        }
+        .login-container .vintage-btn {
+            width: 100%;
+            margin-top: 18px;
+        }
+        .signup-link {
+            display: block;
+            margin-top: 18px;
+            color: #8b5c2a;
+            text-decoration: underline;
+            font-size: 15px;
+        }
+        .forgot-btn {
+            margin-top: 10px;
+            background-color: #8b5c2a; /* Gold accent for vintage look */
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .forgot-btn:hover {
+            background-color: #bfa233;
+        }
+        .send-code-link {
+            display: inline-block;
+            margin: 8px 0 0 0;
+            color: #8b5c2a;
+            text-decoration: underline;
+            font-size: 15px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+        .send-code-link:hover {
+            color: #a67c52;
+            text-decoration: underline;
+        }
+        .show-password-label {
+            color: #8b5c2a; /* Same as .signup-link */
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+            margin-left: 4px;
+            cursor: pointer;
+        }

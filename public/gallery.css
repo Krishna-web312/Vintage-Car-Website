@@ -1,0 +1,76 @@
+  /* Use same styling from main page */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family:'Bodoni MT', serif;
+      background-color: #e4be65;
+      color: #333;
+    }
+    header {
+      background-color: #2e2e2e;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Edwardian Script ITC', cursive;
+      font-size: 3rem;
+      margin-bottom: 5px;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: #d9d9d9;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-family:'Edwardian Script ITC', serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .car-card {
+      background-color: #ecba5b;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .car-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .car-card h3 {
+      margin: 10px 0 5px;
+      font-size: 1.3rem;
+    }
+    .car-card p {
+      color: #777;
+      font-size: 1rem;
+    }
+    footer {
+      background-color: #2e2e2e;
+      color: #c09595;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 40px;
+    }

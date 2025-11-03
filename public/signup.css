@@ -1,0 +1,60 @@
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #e4be65;
+        }
+        .header-buttons {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .vintage-btn {
+            background: #8b5c2a;
+            color: #fffbe6;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            box-shadow: 2px 2px 6px #d2b48c;
+            transition: background 0.2s;
+        }
+        .vintage-btn:hover {
+            background: #a67c52;
+        }
+        .signup-container {
+            max-width: 370px;
+            margin: 120px auto;
+            background: #f2b94f;
+            padding: 32px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px #d2b48c;
+            text-align: center;
+        }
+        .signup-container h2 {
+            margin-bottom: 24px;
+            color: #8b5c2a;
+        }
+        .signup-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #d2b48c;
+            border-radius: 5px;
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+        }
+        .signup-container .vintage-btn {
+            width: 100%;
+            margin-top: 18px;
+        }
+        .login-link {
+            display: block;
+            margin-top: 18px;
+            color: #8b5c2a;
+            text-decoration: underline;
+            font-size: 15px;
+        }

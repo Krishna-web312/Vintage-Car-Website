@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vintage Wheels – Contact</title>
+ <link rel="stylesheet" href="contact.css">
+</head>
+<a href="index.html" style="position:fixed;top:20px;left:20px;text-decoration:none;font-size:2rem;color:#5A2E0E;z-index:1000;">
+  &#8592;
+</a>
+<body>
+  <header><h3>Vintage Wheels</h3></header>
+  <section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p><strong>Email:</strong> <a href="mailto:vintagecar9@gmail.com">info@vintagewheels.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+911234567890">+91 123‑456‑7890</a></p>
+        <p><strong>Address:</strong><br>123 Classic Road, Kolkata, West Bengal, India</p>
+        <p>We’d love to hear from you—whether you're interested in classic‑car shows, collaborations, or general inquiries.</p>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <input type="text" id="name" name="name" placeholder="Your name..." required>
+
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <input type="text" id="subject" name="subject" placeholder="Subject (optional)">
+
+          <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer>&copy; 2025 Vintage Wheels. All rights reserved.</footer>
+  <script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    subject: document.getElementById('subject').value,
+    message: document.getElementById('message').value
+  };
+
+  fetch('/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.text())
+  .then(msg => {
+    alert(msg); // Show server response
+    document.getElementById('contactForm').reset();
+  })
+  .catch(err => alert('Error sending message.'));
+});
+</script>
+</body>
+</html>
